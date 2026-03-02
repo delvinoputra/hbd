@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Private Birthday 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    background: linear-gradient(to right, #ff758c, #ff7eb3);
+    color: white;
+    overflow: hidden;
+}
+
+/* LOGIN PAGE */
+#loginPage {
+    margin-top: 150px;
+}
+
+input {
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    text-align: center;
+}
+
+button {
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+    background: white;
+    color: #ff4e7a;
+    font-weight: bold;
+}
+
+/* LOCK ICON */
+.lock {
+    font-size: 80px;
+    margin-bottom: 20px;
+    transition: transform 1s ease, opacity 1s ease;
+}
+
+.unlock {
+    transform: rotateY(180deg) scale(1.2);
+    opacity: 0;
+}
+
+/* FADE SCREEN */
+.fade {
+    animation: fadeOut 2s forwards;
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+/* BIRTHDAY PAGE */
+#birthdayPage {
+    display: none;
+    margin-top: 120px;
+}
+
+h1 {
+    font-size: 45px;
+    animation: fadeIn 2s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* HEART ANIMATION */
+.heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 24px;
+    animation: naik linear infinite;
+}
+
+@keyframes naik {
+    from { transform: translateY(0); }
+    to { transform: translateY(-110vh); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage">
+    <div id="lockIcon" class="lock">🔒</div>
+    <h2>Masukkan Password</h2>
+    <input type="password" id="password" placeholder="Password">
+    <br>
+    <button onclick="cekPassword()">Masuk 💖</button>
+</div>
+
+<!-- BIRTHDAY -->
+<div id="birthdayPage">
+    <h1>💖 Selamat Ulang Tahun MAMA RENSI 💖</h1>
+    <p>Kamu adalah alasan senyum terindah hari ini ✨</p>
+    <p>LOVE U MOM ✨</p>
+</div>
+
+<audio id="lagu" src="c:\Users\Delvin\Downloads\MOM Happy Birthday Song – Happy Birthday Mom.mp3" loop></audio>
+
+<script>
+let passwordBenar = "sayang123";
+
+function cekPassword() {
+    let input = document.getElementById("password").value;
+    let lock = document.getElementById("lockIcon");
+    let loginPage = document.getElementById("loginPage");
+    let lagu = document.getElementById("lagu");
+
+    if (input === passwordBenar) {
+
+        // Animasi unlock
+        lock.innerHTML = "🔓";
+        lock.classList.add("unlock");
+
+        // Fade screen
+        loginPage.classList.add("fade");
+
+        setTimeout(() => {
+            loginPage.style.display = "none";
+            document.getElementById("birthdayPage").style.display = "block";
+
+            lagu.volume = 0.4;
+            lagu.play(); // lagu otomatis mulai
+
+            buatHati();
+
+        }, 2000);
+
+    } else {
+        alert("Password salah 💔");
+    }
+}
+
+function buatHati() {
+    for (let i = 0; i < 30; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.animationDuration = (4 + Math.random() * 5) + "s";
+        heart.style.fontSize = (15 + Math.random() * 20) + "px";
+        document.body.appendChild(heart);
+    }
+}
+</script>
+
+</body>
+</html>
